@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festival Robotike 2024</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Varijable za boje i stilove */
+        :root {
+            --primary-blue: #0066cc;
+            --secondary-blue: #004c99;
+            --accent-orange: #ff6600;
+            --accent-teal: #00b4d8;
+            --light-gray: #f8f9fa;
+            --dark-gray: #212529;
+            --text-color: #444;
+            --gradient-blue: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            --gradient-orange: linear-gradient(135deg, var(--accent-orange), #ff8c00);
+            --gradient-teal: linear-gradient(135deg, var(--accent-teal), #0096c7);
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --border-radius: 12px;
+        }
+        
+        /* Reset i osnovni stilovi */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #fff;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            color: var(--dark-gray);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        /* Header - moderniji dizajn */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-orange);
+            transition: width 0.3s ease;
+            border-radius: 3px;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--primary-blue);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Hero sekcija - impresivniji dizajn */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: var(--primary-blue);
+        }
+        
+        .date-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gradient-teal);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .date-badge i {
+            margin-right: 10px;
+        }
+        
+        /* Sekcije - moderniji izgled */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            animation: fadeIn 1s ease;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--gradient-orange);
+            margin: 20px auto;
+            border-radius: 5px;
+        }
+        
+        /* Program sekcija - poboljšan dizajn */
+        .program-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background-color: var(--light-gray);
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            border-radius: 50px;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .tab-btn.active {
+            background: var(--gradient-blue);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .schedule-item {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .schedule-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-left: 5px solid var(--accent-orange);
+        }
+        
+        .time {
+            background: var(--gradient-blue);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-right: 25px;
+            min-width: 110px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            flex-shrink: 0;
+        }
+        
+        .event-details {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--accent-orange);
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Projekti sekcija - moderniji grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        
+        .project-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-card:hover .project-img img {
+            transform: scale(1.05);
+        }
+        
+        .project-info {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-info h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .project-info p {
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+        }
+        
+        .project-tag {
+            background: var(--light-gray);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary-blue);
+        }
+        
+        /* O festivalu sekcija */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .about-content p {
+            margin-bottom: 25px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+        
+        /* Kontakt sekcija */
+        .contact-form {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            background: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .next-year-info {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .next-year-info i {
+            font-size: 4rem;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+        
+        .next-year-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+        
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        /* Footer - moderniji dizajn */
+        footer {
+            background: var(--dark-gray);
+            color: white;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-section h3 {
+            color: var(--accent-orange);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--accent-orange);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+        
+        .footer-section p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent-orange);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Robot animacija - poboljšana */
+        .robot-animation {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            font-size: 3rem;
+            color: var(--primary-blue);
+            animation: float 3s ease-in-out infinite;
+            z-index: 999;
+            cursor: pointer;
+            background: var(--gradient-blue);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            33% { transform: translateY(-10px) rotate(5deg); }
+            66% { transform: translateY(-5px) rotate(-5deg); }
+        }
+        
+        /* Countdown timer */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .countdown-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Responsive dizajn */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+                margin-top: 20px;
+                display: none;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .hero {
+                padding: 150px 0 90px;
+                background-attachment: scroll;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-padding {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .schedule-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .time {
+                margin-right: 0;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-robot logo-icon"></i>
+                <h1>Festival Robotike</h1>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="#home">Početna</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#projekti">Projekti</a></li>
+                    <li><a href="#o-festivalu">O festivalu</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero sekcija -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h2>Festival Robotike 2024</h2>
+            <p>Dođite i istražite fascinantan svijet robotike i umjetne inteligencije. Pratite natjecanja, sudjelujte u radionicama i upoznajte budućnost tehnologije.</p>
+            
+            <div class="hero-buttons">
+                <a href="#program" class="btn btn-primary">Pogledaj Program</a>
+                <a href="#projekti" class="btn btn-secondary">Istraži Projekte</a>
+            </div>
+            
+            <div class="date-badge">
+                <i class="far fa-calendar-alt"></i>
+                15.-17. Studenog 2024.
+            </div>
+        </div>
+    </section>
+
+    <!-- Program -->
+    <section id="program" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program Festivala</h2>
+                <p>Otkrijte sve aktivnosti i događanja tijekom trodnevnog festivala robotike</p>
+            </div>
+            
+            <div class="program-tabs">
+                <button class="tab-btn active" data-day="day1">Dan 1</button>
+                <button class="tab-btn" data-day="day2">Dan 2</button>
+                <button class="tab-btn" data-day="day3">Dan 3</button>
+            </div>
+            
+            <div class="tab-content active" id="day1">
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">08:00 - 09:00</div>
+                    <div class="event">
+                        <h3>Registracija sudionika</h3>
+                        <p>Dobrodošlica i prijava sudionika</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Ulazna hall</p>
+                        <p><strong>Organizatori:</strong> Tim Festivala robotike</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">09:00 - 10:00</div>
+                    <div class="event">
+                        <h3>Otvaranje festivala</h3>
+                        <p>Svečano otvaranje uz posebne goste</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Glavna dvorana</p>
+                        <p><strong>Sudionici:</strong> Gradonačelnik, ministar znanosti, predstavnici sveučilišta</p>
+                        <p><strong>Detalji:</strong> Svečano otvaranje uz rezime programa i predstavljanje sudionika</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">10:30 - 12:00</div>
+                    <div class="event">
+                        <h3>Natjecanje mladih robotičara</h3>
+                        <p>Osnovnoškolski timovi</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Dvorana A</p>
+                        <p><strong>Sudionici:</strong> Učenici osnovnih škola</p>
+                        <p><strong>Detalji:</strong> Natjecanje u programiranju i upravljanju robotima za početnike</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">12:00 - 13:00</div>
+                    <div class="event">
+                        <h3>Ručak</h3>
+                        <p>Odmor za sve sudionika</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">13:00 - 15:00</div>
+                    <div class="event">
+                        <h3>Radionica: Uvod u robotiku</h3>
+                        <p>Za početnike</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Radionica 1</p>
+                        <p><strong>Predavač:</strong> Dr. Ivan Horvat</p>
+                        <p><strong>Detalji:</strong> Praktična radionica za one koji žele naučiti osnove robotike</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">15:30 - 17:00</div>
+                    <div class="event">
+                        <h3>Izložba edukativnih robota</h3>
+                        <p>Interaktivna izložba</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="day2">
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">09:00 - 11:00</div>
+                    <div class="event">
+                        <h3>Konferencija: Budućnost AI</h3>
+                        <p>Predavanja vodećih stručnjaka</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Konferencijska dvorana</p>
+                        <p><strong>Predavači:</strong> Prof. dr. Ana Kovač, Dr. Marko Petrić</p>
+                        <p><strong>Detalji:</strong> Razgovor o najnovijim dostignućima u području umjetne inteligencije</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">11:30 - 13:00</div>
+                    <div class="event">
+                        <h3>Natjecanje srednjoškolaca</h3>
+                        <p>Robo-utrka</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Dvorana B</p>
+                        <p><strong>Sudionici:</strong> Srednjoškolski timovi</p>
+                        <p><strong>Detalji:</strong> Natjecanje u brzini i preciznosti robotskih vozila</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">13:00 - 14:00</div>
+                    <div class="event">
+                        <h3>Ručak</h3>
+                        <p>Odmor za sve sudionike</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">14:00 - 16:00</div>
+                    <div class="event">
+                        <h3>Radionica: 3D printanje</h3>
+                        <p>Izrada dijelova za robote</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Radionica 2</p>
+                        <p><strong>Predavač:</strong> Dr. Petra Marković</p>
+                        <p><strong>Detalji:</strong> Praktična radionica o 3D printanju dijelova za robote</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">16:30 - 18:00</div>
+                    <div class="event">
+                        <h3>Panel rasprava: Etika u robotici</h3>
+                        <p>Rasprava s ekspertima</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Konferencijska dvorana</p>
+                        <p><strong>Sudionici:</strong> Prof. dr. Tomislav Horvat, Dr. Ana Jurić, Dr. Marko Filipović</p>
+                        <p><strong>Detalji:</strong> Rasprava o etičkim implikacijama napretka u robotici i umjetnoj inteligenciji</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="day3">
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">10:00 - 12:00</div>
+                    <div class="event">
+                        <h3>Izložba projekata</h3>
+                        <p>Svi sudionici</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Izložbeni prostor</p>
+                        <p><strong>Sudionici:</strong> Svi natjecatelji</p>
+                        <p><strong>Detalji:</strong> Izložba svih robotskih projekata s mogućnošću interakcije</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">12:30 - 13:30</div>
+                    <div class="event">
+                        <h3>Ručak</h3>
+                        <p>Odmor za sve sudionike</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">14:00 - 15:00</div>
+                    <div class="event">
+                        <h3>Finalno natjecanje</h3>
+                        <p>Sveučilišni timovi</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Glavna dvorana</p>
+                        <p><strong>Sudionici:</strong> Fakultetski timovi</p>
+                        <p><strong>Detalji:</strong> Finalni susret najboljih sveučilišnih robotskih timova</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">15:30 - 16:30</div>
+                    <div class="event">
+                        <h3>Demonstracija humanoidnih robota</h3>
+                        <p>Najnoviji modeli</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Glavna dvorana</p>
+                        <p><strong>Demonstratori:</strong> RoboticsLab i HumanoidTech</p>
+                        <p><strong>Detalji:</strong> Demonstracija najnovijih humanoidnih robota i njihovih sposobnosti</p>
+                    </div>
+                </div>
+                
+                <div class="schedule-item" onclick="toggleDetails(this)">
+                    <div class="time">16:00 - 17:00</div>
+                    <div class="event">
+                        <h3>Dodjela nagrada i zatvaranje</h3>
+                        <p>Svečano zatvaranje festivala</p>
+                    </div>
+                    <div class="event-details">
+                        <p><strong>Lokacija:</strong> Glavna dvorana</p>
+                        <p><strong>Nagrade:</strong> Za najbolje projekte u svim kategorijama</p>
+                        <p><strong>Detalji:</strong> Svečano zatvaranje festivala uz dodjelu nagrada i zaključne riječi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projekti -->
+    <section id="projekti" class="section-padding" style="background-color: var(--light-gray);">
+        <div class="container">
+            <div class="section-title">
+                <h2>Istražite Projekte</h2>
+                <p>Pogledajte nevjerojatne robotske projekte koji će biti predstavljeni na festivalu</p>
+            </div>
+            
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Autonomni robot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Autonomni pomoćnik</h3>
+                        <p>Robot sposoban prepoznati predmete i pomagati u kućanskim aktivnostima. Opremljen senzorima za izbjegavanje prepreka i AI sustavom za prepoznavanje objekata.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">AI</span>
+                            <span class="project-tag">Computer Vision</span>
+                            <span class="project-tag">Autonomni</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Edukativni robot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Edukativni robot</h3>
+                        <p>Interaktivni robot za učenje programiranja za najmlađe. Djeca mogu programirati kretnje, svjetla i zvukove putem jednostavnog vizualnog sučelja.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Edukacija</span>
+                            <span class="project-tag">Programiranje</span>
+                            <span class="project-tag">Interaktivni</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Reciklažni robot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Reciklažni robot</h3>
+                        <p>Pametni sustav za sortiranje otpada koji prepoznaje vrste materijala i automatski ih razvrstava. Povećava efikasnost reciklaže do 40%.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Reciklaža</span>
+                            <span class="project-tag">Ekologija</span>
+                            <span class="project-tag">Sortiranje</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <div class="project-img">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Podvodni robot">
+                    </div>
+                    <div class="project-info">
+                        <h3>Podvodni istraživač</h3>
+                        <p>Autonomni podvodni robot za istraživanje morskih dubina. Opremljen kamerama visoke rezolucije i senzorima za mjerenje temperature, saliniteta i strujanja.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Podvodni</span>
+                            <span class="project-tag">Istraživanje</span>
+                            <span class="project-tag">Autonomni</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O festivalu -->
+    <section id="o-festivalu" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>O Festivalu</h2>
+                <p>Saznajte više o našem uzbudljivom događaju posvećenom robotici i tehnologiji</p>
+            </div>
+            
+            <div class="about-content">
+                <p>Festival robotike je događaj posvećen promicanju robotike, umjetne inteligencije и tehnoloških inovacija među mladima. Okupljamo entuzijaste, učenike, studente i profesionalce kako bismo dijelili znanje i potaknuli razvoj novih tehnologija.</p>
+                <p>Naš festival ima tradiciju od 2010. godine i svake godine privuče sve veći broj sudionika i posjetitelja. Kroz natjecanja, radionice i predavanja, želimo potaknuti kreativnost i razvoj vještina koje će oblikovati budućnost.</p>
+                <p>Sljedeći festival robotike bit će održan od 15. do 17. studenog 2024. godine u Sportska dvorana Križevci i očekujemo preko 2000 sudionika iz cijele Hrvatske i susjednih zemalja.</p>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-number">2000+</div>
+                    <div class="stat-label">Očekivanih posjetitelja</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">120+</div>
+                    <div class="stat-label">Projekata</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Izlagatelja</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">14</div>
+                    <div class="stat-label">Radionica</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kontaktirajte Nas</h2>
+                <p>Imate pitanja? Javite nam se!</p>
+            </div>
+            
+            <div class="contact-form">
+                <div class="next-year-info">
+                    <i class="fas fa-calendar-plus"></i>
+                    <h3>Zahvaljujemo na posjeti!</h3>
+                    <p>Hvala vam što ste bili dio Festivala Robotike 2024. i nadamo se da ste uživali u predstavljenim projektima i radionicama.</p>
+                    <p>Radujemo se vašem sudjelovanju i sljedeće godine! Pratite naše društvene mreže i web stranicu kako biste ostali u toku s najnovijim vijestima.</p>
+                    <p class="date-badge">Vidimo se na sljedećem Festivalu Robotike 2025. godine!</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Ime i prezime</label>
+                    <input type="text" id="name" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email adresa</label>
+                    <input type="email" id="email" disabled>
+                </div>
+                
+                <div class="form-group">
+                    <label for="workshop">Odaberite radionicu</label>
+                    <select id="workshop" disabled>
+                        <option value="">-- Odaberite radionicu --</option>
+                        <option value="beginner">Uvod u robotiku (početnici)</option>
+                        <option value="advanced">Napredna robotika</option>
+                        <option value="ai">Umjetna inteligencija</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Poruka (opcionalno)</label>
+                    <textarea id="message" disabled></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" disabled>Pošalji prijavu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Festival Robotike</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Sportska dvorana Križevci</p>
+                    <p>48260 Križevci, Hrvatska</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Kontakt</h3>
+                    <p><i class="fas fa-envelope"></i> info@festival-robotike.hr</p>
+                    <p><i class="fas fa-phone"></i> +385 99 123 4567</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Brzi linkovi</h3>
+                    <p><a href="#home">Početna</a></p>
+                    <p><a href="#program">Program</a></p>
+                    <p><a href="#projekti">Projekti</a></p>
+                    <p><a href="#kontakt">Kontakt</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Festival Robotike. Sva prava pridržana.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Robot animacija -->
+    <div class="robot-animation">
+        <i class="fas fa-robot"></i>
+    </div>
+
+    <script>
+        // Funkcionalnost za program tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Ukloni active klasu sa svih tabova
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Dodaj active klasu na kliknuti tab
+                    btn.classList.add('active');
+                    
+                    // Prikaži odgovarajući sadržaj
+                    const day = btn.getAttribute('data-day');
+                    document.getElementById(day).classList.add('active');
+                });
+            });
+            
+            // Mobilni meni
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const nav = document.querySelector('nav ul');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                nav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = nav.classList.contains('active') ? 
+                    '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Scroll efekat za header
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('header');
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+            
+            // Glatki scroll za navigacijske linkove
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Sakrij mobilni meni ako je otvoren
+                        nav.classList.remove('active');
+                        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+        
+        // Funkcija za prikaz detalja događaja
+        function toggleDetails(element) {
+            const details = element.querySelector('.event-details');
+            const allDetails = document.querySelectorAll('.event-details');
+            
+            // Sakrij sve detalje osim ako se klikne na isti element
+            allDetails.forEach(detail => {
+                if (detail !== details && detail.style.display === 'block') {
+                    detail.style.display = 'none';
+                }
+            });
+            
+            // Prikaži/sakrij detalje za kliknuti element
+            if (details.style.display === 'block') {
+                details.style.display = 'none';
+            } else {
+                details.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
